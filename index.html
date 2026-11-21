@@ -176,7 +176,7 @@ img,svg{display:block;max-width:100%;height:auto}
 :focus-visible{outline:2px solid var(--gold-2);outline-offset:4px;border-radius:2px}
 [hidden]{display:none !important}
 
-html{-webkit-text-size-adjust:100%; scroll-padding-top: 96px;}
+html{-webkit-text-size-adjust:100%; scroll-padding-top: 90px;}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 body{
@@ -263,22 +263,12 @@ body.js-ready.cursor-hidden .cursor{display:block}
 .menu-close::before{content:"";width:14px;height:1px;background:currentColor;transition:width .4s var(--ease)}
 .menu-close:hover::before{width:24px}
 .menu-list{border-top:1px solid var(--line);margin-top:auto;margin-bottom:auto}
-.menu-list li{border-bottom:1px solid var(--line);opacity:0;transform:translateY(18px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-.menu.on .menu-list li{opacity:1;transform:none}
-.menu.on .menu-list li:nth-child(1){transition-delay:.08s}
-.menu.on .menu-list li:nth-child(2){transition-delay:.13s}
-.menu.on .menu-list li:nth-child(3){transition-delay:.18s}
-.menu.on .menu-list li:nth-child(4){transition-delay:.23s}
-.menu.on .menu-list li:nth-child(5){transition-delay:.28s}
-.menu.on .menu-list li:nth-child(6){transition-delay:.33s}
-.menu.on .menu-list li:nth-child(7){transition-delay:.38s}
-.menu.on .menu-list li:nth-child(8){transition-delay:.43s}
+.menu-list li{border-bottom:1px solid var(--line)}
 .menu-list a{display:flex;align-items:baseline;gap:20px;padding-block:24px;font-family:var(--serif);font-weight:400;font-size:clamp(28px,8.5vw,36px);line-height:1;letter-spacing:-.02em;transition:padding-inline-start .45s var(--ease),color .45s var(--ease);color:var(--ink)}
 .menu-list a:hover,.menu-list a:focus-visible{padding-inline-start:16px;color:var(--gold-2)}
 .menu-list em{font-style:italic;color:var(--gold-2)}
 .menu-list .num{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.22em;color:var(--gold-2);line-height:1.7;flex-shrink:0;min-width:24px;font-variant-numeric:tabular-nums}
-.menu-meta{padding-top:32px;font-size:12px;line-height:1.9;color:var(--ink-2);letter-spacing:.06em;border-top:1px solid var(--line);opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease) .45s,transform .5s var(--ease) .45s}
-.menu.on .menu-meta{opacity:1;transform:none}
+.menu-meta{padding-top:32px;font-size:12px;line-height:1.9;color:var(--ink-2);letter-spacing:.06em;border-top:1px solid var(--line)}
 .menu-meta a{color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .3s var(--ease),border-color .3s var(--ease)}
 .menu-meta a:hover{color:var(--gold-2);border-color:var(--gold-2)}
 
@@ -286,25 +276,24 @@ body.js-ready.cursor-hidden .cursor{display:block}
 .hero {
   position: relative;
   min-height: 100vh;
-  min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: calc(88px + env(safe-area-inset-top, 0px)) var(--gut) 48px;
+  padding: 120px var(--gut) 60px;
   overflow: hidden;
 }
 @media (min-width: 900px) {
-  .hero { padding: 120px 48px 72px; }
+  .hero { padding: 140px 48px 80px; }
 }
 
 .hero-inner {
   position: relative;
   z-index: 2;
   width: 100%;
+  max-width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: clamp(28px, 5vw, 40px);
+  gap: 40px;
 }
 
 @media (min-width: 900px) {
@@ -320,30 +309,26 @@ body.js-ready.cursor-hidden .cursor{display:block}
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: 100%;
 }
 
 .portrait {
   position: relative;
   width: 100%;
-  max-width: clamp(220px, 62vw, 480px);
+  max-width: 480px;
   margin: 0 auto;
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 4px;
   background: var(--paper-2);
   box-shadow: 0 24px 48px -12px rgba(24, 20, 15, 0.15);
-  transition: clip-path 1.1s cubic-bezier(0.77, 0, 0.175, 1) 0.5s, opacity 0.9s var(--ease) 0.5s, transform 0.9s var(--ease) 0.5s;
+  clip-path: inset(100% 0 0 0);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1) 0.85s, opacity 1s var(--ease) 0.85s, transform 1s var(--ease) 0.85s;
 }
 
 body[data-theme="dark"] .portrait {
   box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.5);
-}
-
-.js-ready .portrait {
-  clip-path: inset(100% 0 0 0);
-  opacity: 0;
-  transform: translateY(20px);
 }
 
 .hero.in .portrait {
@@ -377,11 +362,11 @@ body[data-theme="dark"] .portrait {
 .hero h1 {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(26px, 4.5vw, 48px);
+  font-size: clamp(36px, 5.5vw, 56px);
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: var(--ink);
-  margin-bottom: clamp(20px, 4vw, 32px);
+  margin-bottom: 32px;
 }
 
 .hero h1 .line {
@@ -393,34 +378,15 @@ body[data-theme="dark"] .portrait {
 
 .hero h1 .line > span {
   display: inline-block;
-  white-space: nowrap;
-  transition: transform 1.05s var(--ease), filter 1.05s var(--ease);
-  transition-delay: calc(var(--i) * 100ms + 300ms);
-}
-
-.js-ready .hero h1 .line > span {
   transform: translateY(112%);
   filter: blur(4px);
+  transition: transform 1.05s var(--ease), filter 1.05s var(--ease);
+  transition-delay: calc(var(--i) * 100ms + 300ms);
 }
 
 .hero.in h1 .line > span {
   transform: translateY(0);
   filter: blur(0);
-}
-
-.hero-foot {
-  display: flex;
-}
-
-.js-ready .hero-foot {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.9s var(--ease) 0.55s, transform 0.9s var(--ease) 0.55s;
-}
-
-.hero.in .hero-foot {
-  opacity: 1;
-  transform: none;
 }
 
 .hero-cta {
@@ -454,25 +420,9 @@ body[data-theme="dark"] .portrait {
   transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-.hero-cta::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,0.16) 50%, transparent 68%);
-  transform: translateX(-130%);
-  transition: transform 0.9s var(--ease);
-}
-
 .hero-cta:hover::before,
 .hero-cta:focus-visible::before {
   transform: translateY(0);
-}
-
-.hero-cta:hover::after,
-.hero-cta:focus-visible::after {
-  transform: translateX(130%);
 }
 
 .hero-cta-arrow {
@@ -512,57 +462,12 @@ body[data-theme="dark"] .portrait {
   100% { box-shadow: 0 0 0 0 rgba(149, 112, 47, 0); }
 }
 
-/* —— REVEAL SYSTEM (gated by .js-ready to stay visible without JS) —— */
-.js-ready .chapter > *,
-.js-ready .pull > *,
-.js-ready .contacts > * {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
-}
-
-.js-ready .chapter.in > *,
-.js-ready .pull.in > *,
-.js-ready .contacts.in > * {
-  opacity: 1;
-  transform: none;
-}
-
-/* h2 handled separately with a clip-reveal on .inner */
-.js-ready .chapter > h2,
-.js-ready .contacts > h2 {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-.chapter.in > *:nth-child(3),
-.pull.in > *:nth-child(2),
-.contacts.in > *:nth-child(3) { transition-delay: 0.08s; }
-.chapter.in > *:nth-child(4),
-.contacts.in > *:nth-child(4) { transition-delay: 0.16s; }
-.chapter.in > *:nth-child(5),
-.contacts.in > *:nth-child(5) { transition-delay: 0.24s; }
-
-.chapter-line {
-  transform-origin: left center;
-}
-.js-ready .chapter-line {
-  transform: scaleX(0);
-  transition: transform 1s var(--ease) 0.15s;
-}
-.chapter.in .chapter-line,
-.contacts.in .chapter-line {
-  transform: scaleX(1);
-}
-
 /* —— CHAPTERS —— */
 .chapter {
   position: relative;
   padding: clamp(60px, 10vw, 100px) var(--gut);
   border-top: 1px solid var(--line);
   overflow: hidden;
-  scroll-margin-top: 96px;
 }
 
 @media (min-width: 900px) {
@@ -608,27 +513,11 @@ body[data-theme="dark"] .portrait {
 .chapter h2 {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(30px, 8vw, 48px);
+  font-size: clamp(32px, 8vw, 48px);
   line-height: 1.05;
   letter-spacing: -0.03em;
   margin-bottom: 40px;
   max-width: 800px;
-  overflow: hidden;
-  padding-bottom: 0.12em;
-}
-
-.chapter h2 .inner,
-.contacts h2 .inner {
-  display: inline-block;
-  transition: transform 1.1s var(--ease) 0.08s;
-}
-.js-ready .chapter h2 .inner,
-.js-ready .contacts h2 .inner {
-  transform: translateY(115%);
-}
-.chapter.in h2 .inner,
-.contacts.in h2 .inner {
-  transform: none;
 }
 
 .chapter h2 em {
@@ -669,7 +558,6 @@ body[data-theme="dark"] .portrait {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   text-align: center;
-  scroll-margin-top: 96px;
 }
 
 @media (min-width: 900px) {
@@ -863,7 +751,6 @@ body[data-theme="dark"] .portrait {
 
 .svc-list > li > div:first-child {
   flex: 1 1 60%;
-  min-width: 0;
 }
 
 .svc-name {
@@ -1055,7 +942,6 @@ body[data-theme="dark"] .portrait {
   background: var(--ink);
   color: var(--paper);
   padding: 80px var(--gut) 60px;
-  scroll-margin-top: 96px;
 }
 
 @media (min-width: 900px) {
@@ -1072,9 +958,6 @@ body[data-theme="dark"] .portrait {
 
 .contacts h2 {
   color: var(--paper);
-  overflow: hidden;
-  padding-bottom: 0.12em;
-  margin-bottom: 40px;
 }
 
 .contacts h2 em {
@@ -1180,7 +1063,6 @@ body[data-theme="dark"] .portrait {
 
 .phone-actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 12px;
   margin-top: 20px;
 }
@@ -1415,6 +1297,98 @@ body[data-theme="dark"] .portrait {
   to { opacity: 1; transform: none; }
 }
 
+/* —— FORM —— */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.field label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  padding: 16px;
+  background: var(--paper-2);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: border-color 0.3s var(--ease), background-color 0.3s var(--ease);
+  outline: none;
+  width: 100%;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--gold-2);
+  background: var(--paper);
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.field-error {
+  font-size: 12px;
+  color: var(--danger);
+  min-height: 16px;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+
+.consent {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 16px 0;
+}
+
+.consent input {
+  margin-top: 4px;
+  flex-shrink: 0;
+  accent-color: var(--gold-2);
+}
+
+.btn-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 18px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: background-color 0.3s var(--ease), transform 0.3s var(--spring);
+  margin-top: 8px;
+}
+
+.btn-submit:hover {
+  background: var(--gold-2);
+  transform: scale(1.01);
+}
+
 /* —— UTILS —— */
 .sr-only {
   position: absolute !important;
@@ -1436,15 +1410,6 @@ body[data-theme="dark"] .portrait {
   }
   html { scroll-behavior: auto; }
   .hero h1 .line > span, .portrait { transform: none !important; filter: none !important; clip-path: none !important; opacity: 1 !important; }
-  .js-ready .chapter > *, .js-ready .pull > *, .js-ready .contacts > *,
-  .js-ready .hero-foot,
-  .js-ready .chapter h2 .inner, .js-ready .contacts h2 .inner,
-  .js-ready .chapter-line {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    clip-path: none !important;
-  }
 }
 
 @media print {
@@ -1514,6 +1479,7 @@ body[data-theme="dark"] .portrait {
           <span>Записаться на знакомство</span>
           <svg class="hero-cta-arrow" viewBox="0 0 22 8" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 4 H20 M16 1 L20 4 L16 7"/></svg>
         </a>
+        <div class="hero-footnote">30 минут · бесплатно</div>
       </div>
     </div>
   </div>
@@ -1527,7 +1493,7 @@ body[data-theme="dark"] .portrait {
   <h2 id="aboutTitle"><span class="inner">Обо <em>мне</em></span></h2>
 
   <div class="manifesto">
-    <p>Я , как специалист по психосоматике, знаю: тело не умеет молчать. Часто именно через симптомы оно рассказывает о том, что сложно выразить словами. Если вы устали от непонятных недомоганий, если врачи не находят причин, а состояние не улучшается — давайте разберёмся вместе.</p>
+    <p>Я — специалист по психосоматике, и знаю: тело не умеет молчать. Часто именно через симптомы оно рассказывает о том, что сложно выразить словами. Если вы устали от непонятных недомоганий, если врачи не находят причин, а состояние не улучшается — давайте разберёмся вместе.</p>
     <p>У каждого человека — своя история, и каждый симптом звучит по-своему. Моя работа — внимательно услышать эту историю и помочь перевести язык тела на понятный язык чувств и смыслов.</p>
     <p>Вы можете прийти с конкретным симптомом, с ощущением «всё болит, а не знаю почему» или просто с желанием стать спокойнее и устойчивее. В любом случае мы будем двигаться в вашем темпе, бережно и без спешки.</p>
     <p>Напишите, что сейчас важнее всего — и я предложу, как мы можем поработать вместе.</p>
@@ -1618,7 +1584,7 @@ body[data-theme="dark"] .portrait {
 
   <p style="font-size:16px; line-height:1.72; color:var(--ink-2); margin-bottom:40px; max-width:680px;">
     Чтобы работать профессионально, я системно подошла к обучению: прошла профессиональную переподготовку в школе психосоматики Вадима Санжарова, освоив алгоритмы поиска пусковых конфликтов заболеваний. Окончила Академию кураторов, где научилась экологично вести клиента к результату.<br><br>
-    Сегодня я работаю в трёх направлениях:
+    Сегодня я работаю в нескольких направлениях:
   </p>
 
   <ul class="approach-list" role="list">
@@ -1634,7 +1600,7 @@ body[data-theme="dark"] .portrait {
       <div>
         <h3 class="approach-title">Кураторство в <em>онлайн-школе</em></h3>
         <p class="approach-desc">
-          Здесь я сопровождаю около десяти учеников одновременно. Это значит, что мои навыки проверены создателем одного из крупнейших проектов по психосоматике в СНГ. Я вижу сотни кейсов и точно знаю, какие паттерны мышления приводят к болезням суставов, кожи, ЖКТ и др., а какие инструменты помогают эти паттерны изменить.
+          Здесь я сопровождаю десятки учеников одновременно. Это значит, что мои навыки проверены создателем одного из крупнейших проектов по психосоматике в СНГ. Я вижу сотни кейсов и точно знаю, какие паттерны мышления приводят к болезням суставов, кожи, ЖКТ и др., а какие инструменты помогают эти паттерны изменить.
           <br><br>
           <a href="https://t.me/sanzharovvadym" target="_blank" rel="noopener noreferrer">Перейти в Telegram-канал Вадима Санжарова →</a>
         </p>
@@ -1648,6 +1614,17 @@ body[data-theme="dark"] .portrait {
           Проект психологической поддержки родителей. Как специалист по психосоматике помогаю родителям справляться с тревожностью и психосоматическими проявлениями.
           <br><br>
           <a href="https://t.me/+RnTd2r3E7kY2N2Fi" target="_blank" rel="noopener noreferrer">Перейти в проект «Благо внутри» в Telegram →</a>
+        </p>
+      </div>
+    </li>
+
+    <li>
+      <span class="approach-num">04</span>
+      <div>
+        <h3 class="approach-title">Стоматология <em>Владислава Маслий</em></h3>
+        <p class="approach-desc">Работа с психосоматическим компонентом стоматологических заболеваний (стираемость зубов, бруксизм, множественный кариес и др.), страх лечения
+            <br><br>
+          <a href="https://t.me/maslystom" target="_blank" rel="noopener noreferrer">Перейти в канал Владислава Маслий в Telegram →</a>
         </p>
       </div>
     </li>
@@ -1788,6 +1765,7 @@ body[data-theme="dark"] .portrait {
     <li><a href="https://t.me/maslyM" target="_blank" rel="noopener noreferrer">Telegram <span class="arrow">Написать</span></a></li>
     <li><a href="https://max.ru/u/f9LHodD0cOJaJw6oAbjnQzx8BIC0Fb96rMakJr4MkaCymBoXTDJjmXEbrWk" target="_blank" rel="noopener noreferrer">MAX <span class="arrow">Написать</span></a></li>
     <li><a href="mailto:m.masly@mail.ru">E-mail <span class="arrow">Написать</span></a></li>
+    <li><a href="#" data-open-form>Форма заявки <span class="arrow">Открыть</span></a></li>
   </ul>
 
   <div class="phone-block">
@@ -1865,6 +1843,10 @@ document.addEventListener("DOMContentLoaded", function(){
       return String(s).replace(/[&<>"']/g, function(c){
         return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
       });
+    }
+
+    function vibrate(p){
+      if("vibrate" in navigator){ try { navigator.vibrate(p); } catch(e){} }
     }
 
     /* ─────── TOAST ─────── */
@@ -2060,21 +2042,78 @@ document.addEventListener("DOMContentLoaded", function(){
       }
     })();
 
-    /* ─────── SECTION REVEAL OBSERVER ─────── */
+    /* ─────── REVEAL OBSERVER ─────── */
     (function(){
-      var sections = document.querySelectorAll(".chapter, .pull, .contacts");
-      if(!sections.length) return;
+      var sel = ".chapter-head, .chapter h2";
       if(!("IntersectionObserver" in window)){
-        sections.forEach(function(s){ s.classList.add("in"); });
+        document.querySelectorAll(sel).forEach(function(el){ el.classList.add("in"); });
         return;
       }
       var io = new IntersectionObserver(function(entries){
-        entries.forEach(function(en){
-          if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
-        });
-      }, {threshold: 0.08, rootMargin: "0px 0px -60px 0px"});
-      sections.forEach(function(s){ io.observe(s); });
+        entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }});
+      }, {threshold: 0.12, rootMargin: "0px 0px -40px 0px"});
+      document.querySelectorAll(sel).forEach(function(el){ io.observe(el); });
     })();
+
+    /* ─────── BOOKING FORM ─────── */
+    function openBooking(){
+      var c = el("form");
+      c.innerHTML = ''
+        + '<div class="field"><label for="bkName">Как вас зовут</label>'
+        +   '<input type="text" id="bkName" autocomplete="name" placeholder="Имя" required>'
+        +   '<div class="field-error"></div></div>'
+        + '<div class="field"><label for="bkContact">Как связаться</label>'
+        +   '<input type="text" id="bkContact" autocomplete="tel" placeholder="Телефон, телега или WhatsApp" required>'
+        +   '<div class="field-error"></div></div>'
+        + '<div class="field"><label for="bkService">Формат</label>'
+        +   '<select id="bkService">'
+        +     '<option>Знакомство (бесплатно, 30 мин)</option>'
+        +     '<option>Индивидуальная сессия (1,5 часа)</option>'
+        +     '<option>Абонемент (4 сессии, 1-1,5 часа)</option>'
+        +     '<option>Поддерживающая встреча (50 минут)</option>'
+        +     '<option>Не знаю — подскажите</option>'
+        +   '</select></div>'
+        + '<div class="field"><label for="bkWhen">Когда удобно</label>'
+        +   '<input type="text" id="bkWhen" placeholder="Например: будни после 19"></div>'
+        + '<div class="field"><label for="bkMsg">Что беспокоит</label>'
+        +   '<textarea id="bkMsg" placeholder="Пара слов о том, с чем хотите работать"></textarea>'
+        +   '<div class="field-hint">Не обязательно, но поможет подготовиться</div></div>'
+        + '<label class="consent"><input type="checkbox" required> Согласен(а) на обработку персональных данных для связи</label>'
+        + '<button type="submit" class="btn-submit">Отправить заявку</button>'
+        + '<p class="field-hint" style="margin-top:12px;line-height:1.6">После отправки откроется почтовый клиент или мессенджер с готовым текстом. Ничего не отправляется автоматически.</p>';
+      var hp = el("input",{type:"text", style:"position:absolute;left:-9999px", tabindex:"-1", autocomplete:"off"});
+      hp.name = "website";
+      c.appendChild(hp);
+      c.addEventListener("submit", function(e){
+        e.preventDefault();
+        if(hp.value) return;
+        var name = c.querySelector("#bkName");
+        var contact = c.querySelector("#bkContact");
+        var errN = name.parentNode.querySelector(".field-error");
+        var errC = contact.parentNode.querySelector(".field-error");
+        var ok = true;
+        if(name.value.trim().length < 2){ errN.textContent = "Минимум 2 символа"; name.setAttribute("aria-invalid","true"); ok = false; }
+        else { errN.textContent = ""; name.removeAttribute("aria-invalid"); }
+        if(contact.value.trim().length < 3){ errC.textContent = "Как с вами связаться?"; contact.setAttribute("aria-invalid","true"); ok = false; }
+        else { errC.textContent = ""; contact.removeAttribute("aria-invalid"); }
+        if(!ok) return;
+        var text = "Заявка на консультацию\n"
+          + "Имя: " + name.value.trim() + "\n"
+          + "Связь: " + contact.value.trim() + "\n"
+          + "Формат: " + c.querySelector("#bkService").value + "\n"
+          + (c.querySelector("#bkWhen").value.trim() ? "Удобно: " + c.querySelector("#bkWhen").value.trim() + "\n" : "")
+          + (c.querySelector("#bkMsg").value.trim() ? "\n" + c.querySelector("#bkMsg").value.trim() : "");
+        if(navigator.share){
+          navigator.share({title:"Заявка на консультацию", text: text}).catch(function(){});
+        } else {
+          window.location.href = "mailto:m.masly@mail.ru?subject=" + encodeURIComponent("Заявка на консультацию") + "&body=" + encodeURIComponent(text);
+        }
+        vibrate(30);
+        Toast.show("Заявка готова — отправьте","success");
+        setTimeout(function(){ Sheet.close(); }, 500);
+      });
+      Sheet.open('Записаться <em>на встречу</em>', c);
+    }
 
     /* ─────── COPY ─────── */
     function copyText(text, msg){
@@ -2094,6 +2133,7 @@ document.addEventListener("DOMContentLoaded", function(){
     /* ─────── CLICK HANDLERS ─────── */
     document.addEventListener("click", function(e){
       var a;
+      if((a = e.target.closest("[data-open-form]"))){ e.preventDefault(); openBooking(); return; }
       if((a = e.target.closest("[data-copy]"))){ e.preventDefault(); copyText(a.getAttribute("data-copy"),"Телефон скопирован"); return; }
       if((a = e.target.closest("[data-share]"))){ 
         e.preventDefault();
